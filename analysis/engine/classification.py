@@ -21,7 +21,6 @@ from flask import current_app
 from flask_restful import Resource
 from flask_restful import marshal_with_field
 
-from analysis.optimizer.workload_characterization import WorkloadCharacterization
 from analysis.optimizer.app_characterization import AppCharacterization
 from analysis.engine.field import CLASSIFICATION_POST_FIELD
 from analysis.engine.parser import CLASSIFICATION_POST_PARSER

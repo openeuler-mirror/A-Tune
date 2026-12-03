@@ -17,7 +17,7 @@ Restful api for optimizer, in order to provide the method of post, get, put and 
 import uuid
 import logging
 from multiprocessing import Pipe
-from flask import abort, request
+from flask import abort
 from flask_restful import reqparse, Resource
 
 from analysis.engine.parser import OPTIMIZER_POST_PARSER, OPTIMIZER_PUT_PARSER
