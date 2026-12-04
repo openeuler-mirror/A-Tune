@@ -16,7 +16,6 @@ Restful api for training, in order to provide the method of post.
 """
 import os
 import logging
-import shutil
 from flask import abort
 from flask_restful import Resource
 

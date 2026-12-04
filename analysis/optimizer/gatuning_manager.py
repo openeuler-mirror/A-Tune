@@ -14,7 +14,6 @@
 This class is used to perform  genetic algorithm tuning and generate optimized profile
 """
 import logging
-import copy
 import numpy as np
 import geatpy as ea
 LOGGER = logging.getLogger(__name__)
