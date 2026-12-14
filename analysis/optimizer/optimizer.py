@@ -20,6 +20,7 @@ import numbers
 import random
 import multiprocessing
 import collections
+import time
 import numpy as np
 from sklearn.linear_model import Lasso
 from sklearn.preprocessing import StandardScaler
@@ -374,6 +375,7 @@ class Optimizer(multiprocessing.Process):
                 best_params = bo_opt.run()
                 final_param = dict(finished=True, param=best_params)
                 self.child_conn.send(final_param)
+                return best_params
 
             LOGGER.info("Minimization procedure has been completed.")
         except ValueError as value_error:
