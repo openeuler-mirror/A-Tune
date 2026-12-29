@@ -21,8 +21,8 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/go-ini/ini"
-	
+	"gopkg.in/ini.v1"
+
 	CONF "gitee.com/openeuler/A-Tune/common/config"
 	"gitee.com/openeuler/A-Tune/common/log"
 	"gitee.com/openeuler/A-Tune/common/sqlstore"

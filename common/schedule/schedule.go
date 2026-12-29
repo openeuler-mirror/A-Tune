@@ -16,13 +16,13 @@ package schedule
 import (
 	"encoding/json"
 	"fmt"
-	"io/ioutil"
 	"io"
+	"io/ioutil"
 	"os"
 	"strings"
 
-	"github.com/go-ini/ini"
-	
+	"gopkg.in/ini.v1"
+
 	PB "gitee.com/openeuler/A-Tune/api/profile"
 	"gitee.com/openeuler/A-Tune/common/config"
 	"gitee.com/openeuler/A-Tune/common/http"

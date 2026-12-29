@@ -33,10 +33,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/go-ini/ini"
 	"github.com/mitchellh/mapstructure"
 	"github.com/urfave/cli"
 	"google.golang.org/grpc"
+	"gopkg.in/ini.v1"
 
 	PB "gitee.com/openeuler/A-Tune/api/profile"
 	_ "gitee.com/openeuler/A-Tune/common/checker"
@@ -84,7 +84,7 @@ type ClassifyPostBody struct {
 
 // RespClassify : the response of classify model
 type RespClassify struct {
-	Bottleneck int  `json:"bottleneck_binary"`
+	Bottleneck    int     `json:"bottleneck_binary"`
 	ResourceLimit string  `json:"resource_limit"`
 	WorkloadType  string  `json:"workload_type"`
 	Percentage    float32 `json:"percentage"`
@@ -576,7 +576,7 @@ func (s *ProfileServer) Analysis(message *PB.AnalysisMessage, stream PB.ProfileM
 
 	log.Infof("workload %s support app: %s", workloadType, apps)
 	log.Infof("workload %s resource limit: %s, cluster result resource limit: %s",
-		workloadType, apps, resourceLimit)	
+		workloadType, apps, resourceLimit)
 
 	var step int = 3
 	cpuExist := bottleneck&16 > 0
@@ -587,13 +587,15 @@ func (s *ProfileServer) Analysis(message *PB.AnalysisMessage, stream PB.ProfileM
 
 	if message.Bottleneck {
 		if bottleneck == 0 {
-			 _ = stream.Send(&PB.AckCheck{Name: fmt.Sprintf("\n %d. Current System does not detected the five bottlenecks of Computing, Memory, Network, Network I/O and disk I/O", step)})
-			log.Infof("Current System does not detected the five bottlenecks of Computing, Memory, Network, Network I/O and disk I/O")
+			bottleneckMsg := "Current System does not detected the five bottlenecks " +
+				"of Computing, Memory, Network, Network I/O and disk I/O"
+			_ = stream.Send(&PB.AckCheck{Name: fmt.Sprintf("\n %d. %s", step, bottleneckMsg)})
+			log.Infof(bottleneckMsg)
 		} else {
 			bottleneckTypes := []string{"Computing", "Memory", "Network", "Network I/O", "disk I/O"}
 			bottlenecks := []string{}
 			boolValues := []bool{cpuExist, memExist, netQualityExist, netIOExist, diskIOExist}
-			
+
 			for i, exist := range boolValues {
 				if exist {
 					bottlenecks = append(bottlenecks, bottleneckTypes[i])
@@ -609,7 +611,7 @@ func (s *ProfileServer) Analysis(message *PB.AnalysisMessage, stream PB.ProfileM
 	if message.Characterization {
 		return nil
 	}
-	
+
 	_ = stream.Send(&PB.AckCheck{Name: fmt.Sprintf("\n %d. Build the best resource model...", step)})
 	step++
 
@@ -655,7 +657,7 @@ func (s *ProfileServer) Analysis(message *PB.AnalysisMessage, stream PB.ProfileM
 	pro, _ := profile.Load(profileNames)
 	pro.SetWorkloadType(workloadType)
 	pro.SetCollectionId(collectionId)
-	
+
 	_ = stream.Send(&PB.AckCheck{Name: fmt.Sprintf("\n %d. begin to set static profile", step)})
 	step++
 	log.Infof("begin to set static profile")
@@ -818,7 +820,7 @@ func (s *ProfileServer) Tuning(stream PB.ProfileMgr_TuningServer) error {
 			optimizer.Content = reply.GetContent()
 			optimizer.Restart = reply.GetRestart()
 			optimizer.RandomStarts = reply.GetRandomStarts()
-			optimizer.HistoryPath=reply.GetHistoryPath()
+			optimizer.HistoryPath = reply.GetHistoryPath()
 			optimizer.FeatureFilterEngine = reply.GetFeatureFilterEngine()
 			optimizer.FeatureFilterIters = reply.GetFeatureFilterIters()
 			optimizer.SplitCount = reply.GetSplitCount()
@@ -1293,15 +1295,15 @@ func (s *ProfileServer) Define(ctx context.Context, message *PB.DefineMessage) (
 	}
 
 	if detectPathchar.MatchString(applicationName) {
-                return &PB.Ack{}, fmt.Errorf("applicationName:%s cannot contain special path characters '/' or '.' ", applicationName)
-        }
+		return &PB.Ack{}, fmt.Errorf("applicationName:%s cannot contain special path characters '/' or '.' ", applicationName)
+	}
 	if !utils.IsInputStringValid(applicationName) {
 		return &PB.Ack{}, fmt.Errorf("input:%s is invalid", applicationName)
 	}
 
 	if detectPathchar.MatchString(scenarioName) {
-                return &PB.Ack{}, fmt.Errorf("scenarioName:%s cannot contain special path characters '/' or '.' ", scenarioName)
-        }
+		return &PB.Ack{}, fmt.Errorf("scenarioName:%s cannot contain special path characters '/' or '.' ", scenarioName)
+	}
 	if !utils.IsInputStringValid(scenarioName) {
 		return &PB.Ack{}, fmt.Errorf("input:%s is invalid", scenarioName)
 	}
@@ -1650,7 +1652,9 @@ func (s *ProfileServer) Generate(message *PB.ProfileInfo, stream PB.ProfileMgr_G
 	if err != nil {
 		return err
 	}
-	_ = stream.Send(&PB.AckCheck{Name: fmt.Sprintf("3. Generate tuning project: %s\n    project name: %s", dstFile, projectName)})
+	msg := fmt.Sprintf("3. Generate tuning project: %s\n    project name: %s",
+		dstFile, projectName)
+	_ = stream.Send(&PB.AckCheck{Name: msg})
 
 	return nil
 }

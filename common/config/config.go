@@ -19,7 +19,7 @@ import (
 	"path"
 	"strings"
 
-	"github.com/go-ini/ini"
+	"gopkg.in/ini.v1"
 
 	"gitee.com/openeuler/A-Tune/common/log"
 	"gitee.com/openeuler/A-Tune/common/utils"
@@ -55,7 +55,7 @@ const (
 	DefaultCheckerPath      = "/usr/share/atuned/checker/"
 	DefaultBackupPath       = "/usr/share/atuned/backup/"
 	DefaultTuningLogPath    = "/var/atuned"
-	DefaultCollectionPath	= "/var/atune_data/collection/"
+	DefaultCollectionPath   = "/var/atune_data/collection/"
 )
 
 // log config
@@ -140,7 +140,7 @@ var (
 
 // the system config in atuned.cnf
 var (
-	Disk	string
+	Disk    string
 	Network string
 )
 
@@ -149,7 +149,7 @@ type Cfg struct {
 	Raw *ini.File
 }
 
-//Load method load the default conf file
+// Load method load the default conf file
 func (c *Cfg) Load() error {
 	defaultConfigFile := path.Join(DefaultConfPath, "atuned.cnf")
 
@@ -245,7 +245,7 @@ func (c *Cfg) Load() error {
 	return nil
 }
 
-//NewCfg method create the cfg struct that store the conf file
+// NewCfg method create the cfg struct that store the conf file
 func NewCfg() *Cfg {
 	return &Cfg{
 		Raw: ini.Empty(),

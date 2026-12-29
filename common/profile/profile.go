@@ -25,8 +25,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/go-ini/ini"
-	
+	"gopkg.in/ini.v1"
+
 	PB "gitee.com/openeuler/A-Tune/api/profile"
 	"gitee.com/openeuler/A-Tune/common/config"
 	"gitee.com/openeuler/A-Tune/common/http"
@@ -42,8 +42,8 @@ import (
 type Profile struct {
 	included bool
 
-	name string
-	path string
+	name   string
+	path   string
 	collId int
 
 	options *ini.Section
@@ -271,7 +271,7 @@ func (p *Profile) SetCollectionId(id int) {
 	p.collId = id
 }
 
-//ItemSort method allocate property to different item
+// ItemSort method allocate property to different item
 func (p *Profile) ItemSort() error {
 	if p.config == nil {
 		return nil
