@@ -15,13 +15,13 @@ package profile
 
 import (
 	"fmt"
-	"regexp"
 	"io/ioutil"
+	"regexp"
 
-	"github.com/go-ini/ini"
 	"github.com/urfave/cli"
 	CTX "golang.org/x/net/context"
-	
+	"gopkg.in/ini.v1"
+
 	PB "gitee.com/openeuler/A-Tune/api/profile"
 	"gitee.com/openeuler/A-Tune/common/client"
 	SVC "gitee.com/openeuler/A-Tune/common/service"
@@ -91,8 +91,7 @@ func profileDefined(ctx *cli.Context) error {
 		return err
 	}
 
-
-	detectRule := `[./].*` 
+	detectRule := `[./].*`
 	detectPathchar := regexp.MustCompile(detectRule)
 
 	serviceType := ctx.Args().Get(0)
@@ -103,9 +102,9 @@ func profileDefined(ctx *cli.Context) error {
 		return fmt.Errorf("input:%s is invalid", serviceType)
 	}
 	applicationName := ctx.Args().Get(1)
-        if detectPathchar.MatchString(applicationName) {
-                return fmt.Errorf("applicationName:%s cannot contain special path characters '/' or '.' ", applicationName)
-        }
+	if detectPathchar.MatchString(applicationName) {
+		return fmt.Errorf("applicationName:%s cannot contain special path characters '/' or '.' ", applicationName)
+	}
 	if !utils.IsInputStringValid(applicationName) {
 		return fmt.Errorf("input:%s is invalid", applicationName)
 	}
@@ -113,9 +112,9 @@ func profileDefined(ctx *cli.Context) error {
 	if !utils.IsInputStringValid(scenarioName) {
 		return fmt.Errorf("input:%s is invalid", scenarioName)
 	}
-        if detectPathchar.MatchString(scenarioName) {
+	if detectPathchar.MatchString(scenarioName) {
 		return fmt.Errorf("scenarioName:%s cannot contain special path characters '/' or '.' ", scenarioName)
-        }
+	}
 	data, err := ioutil.ReadFile(ctx.Args().Get(3))
 	if err != nil {
 		return err

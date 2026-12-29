@@ -19,8 +19,8 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/go-ini/ini"
-	
+	"gopkg.in/ini.v1"
+
 	PB "gitee.com/openeuler/A-Tune/api/profile"
 	"gitee.com/openeuler/A-Tune/common/log"
 	"gitee.com/openeuler/A-Tune/common/models"

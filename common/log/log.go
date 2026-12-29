@@ -19,12 +19,12 @@ import (
 	"os"
 	"path/filepath"
 	"runtime"
-	"time"
 	"strings"
+	"time"
 
-	"github.com/go-ini/ini"
 	logrus "github.com/sirupsen/logrus"
 	logrus_syslog "github.com/sirupsen/logrus/hooks/syslog"
+	"gopkg.in/ini.v1"
 )
 
 type logger struct {

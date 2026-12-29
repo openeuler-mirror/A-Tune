@@ -14,7 +14,7 @@
 package profile
 
 import (
-	"github.com/go-ini/ini"
+	"gopkg.in/ini.v1"
 )
 
 // Create method create the Profile structer
